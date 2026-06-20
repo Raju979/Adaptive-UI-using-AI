@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Adaptive Movie Recommender</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Adaptive Movie Recommendation System</h1>
+
+    <form action="/recommend" method="POST">
+
+        <label>Select a Movie:</label>
+
+        <select name="movie">
+
+            {% for movie in movies %}
+
+            <option value="{{ movie }}">
+                {{ movie }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Get Recommendations
+        </button>
+
+    </form>
+
+    {% if recommendations %}
+
+    <h2>
+        Recommendations Based On:
+        {{ selected }}
+    </h2>
+
+    <ul>
+
+        {% for movie in recommendations %}
+
+        <li>{{ movie }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
